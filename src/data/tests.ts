@@ -6,7 +6,8 @@ export type TestCategoryKey =
   | 'restApi'
   | 'asyncAwait'
   | 'nextJs'
-  | 'gitHub';
+  | 'gitHub'
+  | 'aiPromptEngineering';
 
 /** Two-part copy for the EXPLANATION block: plain language for beginners */
 export type TestExplanationParts = {
@@ -1249,6 +1250,75 @@ export default function Sidebar() {
   },
 ];
 
+const aiPromptEngineering: PracticeTest[] = [
+  {
+    name: 'Role + task',
+    text:
+      'You are a senior TypeScript reviewer.\n\nTask: Read the function below and list bugs, edge cases, and one improvement.\n\nRules:\n- Be concise.\n- Use bullet points.\n- Do not rewrite the whole file unless asked.\n\nFunction:\nfunction clamp(n, min, max) {\n  return Math.min(max, Math.max(min, n));\n}',
+    explanation: {
+      whatItDoes:
+        'A strong prompt names who the model should act as (role), what to do (task), and how to answer (rules). That cuts vague rambling and keeps the reply focused on review feedback instead of a generic essay about TypeScript.',
+      typicalUse:
+        'Code review, doc summaries, or any repeatable job where you want the same structure every time. Start here before you add examples or JSON formats.',
+    },
+  },
+  {
+    name: 'Context + constraints',
+    text:
+      'Context: I maintain a React 18 app with no class components.\nAudience: junior developers on my team.\n\nWrite a short explanation of useMemo for our internal wiki.\n\nConstraints:\n- Max 120 words.\n- Include one real example (shopping cart total).\n- Mention when NOT to use useMemo.\n- Plain language, no jargon without a one-line definition.',
+    explanation: {
+      whatItDoes:
+        'Context tells the model what world it is writing for (stack, audience). Constraints cap length, tone, and required sections so the output fits a slot—wiki blurb, Slack message, or slide—not an unbounded tutorial.',
+      typicalUse:
+        'Documentation snippets, onboarding copy, release notes, or emails where format and length matter as much as correctness.',
+    },
+  },
+  {
+    name: 'Few-shot pattern',
+    text:
+      'Classify each user message as BUG, FEATURE, or QUESTION.\nReply with only the label on one line.\n\nUser: The login button does nothing on Safari.\nLabel: BUG\n\nUser: Can we add dark mode next sprint?\nLabel: FEATURE\n\nUser: How do I reset my API key?\nLabel: QUESTION\n\nUser: Export crashes when the table has more than 10k rows.\nLabel:',
+    explanation: {
+      whatItDoes:
+        'Few-shot prompting shows the model a few input→output pairs before the real question. It learns the pattern from examples instead of a long rule list, which often works better for classification, routing, and strict formats.',
+      typicalUse:
+        'Triage tickets, tag support mail, sort feedback, or any task with a small fixed set of labels where consistency matters.',
+    },
+  },
+  {
+    name: 'Step-by-step reasoning',
+    text:
+      'You help debug failing CI.\n\nProblem: Jest fails with "Cannot find module \'@/lib/db\'".\nStack: Next.js 14, TypeScript, path alias "@" -> "./src".\n\nThink step by step:\n1. List the 3 most likely causes.\n2. For each cause, give one command or file to check.\n3. End with the single most probable fix.\n\nDo not skip the numbered steps.',
+    explanation: {
+      whatItDoes:
+        'Asking for step-by-step reasoning (chain-of-thought) encourages the model to break a problem into checks before jumping to a fix. Numbered steps keep the answer scannable and reduce one-line guesses on tricky bugs.',
+      typicalUse:
+        'Debugging, incident writeups, architecture tradeoffs, or interview-style problems where you want causes, evidence, then a recommendation.',
+    },
+  },
+  {
+    name: 'Structured JSON output',
+    text:
+      'Extract meeting action items from the notes below.\n\nReturn valid JSON only, no markdown, matching this schema:\n{\n  "items": [\n    { "owner": "string", "task": "string", "due": "YYYY-MM-DD or null" }\n  ]\n}\n\nNotes:\n- Alice will ship the login fix by Friday.\n- Bob to review the API spec; no date yet.\n- Team agreed to pause mobile work until Q2.',
+    explanation: {
+      whatItDoes:
+        'Structured output prompts define an exact shape (here JSON) so you can parse the reply in code or paste into a tool. Saying "valid JSON only, no markdown" reduces fences and chit-chat that break parsers.',
+      typicalUse:
+        'Pipelines that feed another system—CRM updates, test generators, form autofill—or whenever copy-paste from chat into JSON must work reliably.',
+    },
+  },
+  {
+    name: 'Refine a vague ask',
+    text:
+      'I need a better prompt for an AI coding assistant.\n\nMy vague request: "fix my app"\nApp: Vite + React todo list, deploy: Netlify, bug: todos disappear after refresh.\n\nRewrite my request as a copy-paste prompt that includes:\n- Goal\n- Steps you want the assistant to take\n- Files you would mention (localStorage, App.tsx)\n- How to verify the fix\n\nOutput only the improved prompt, in a single fenced-free code block of plain text.',
+    explanation: {
+      whatItDoes:
+        'Meta-prompting uses the model to turn a fuzzy goal into a checklist-driven prompt. You supply stack, symptom, and deploy context so the rewritten prompt is specific enough for another chat to act on.',
+      typicalUse:
+        'When you know the problem but not how to ask; teaching teammates prompt habits; or bootstrapping a Cursor/ChatGPT session before you paste real code.',
+    },
+  },
+];
+
 export const TEST_CATEGORIES: TestCategory[] = [
   { key: 'reactHooks', label: 'React:', tests: reactHooks },
   { key: 'jsFundamentals', label: 'JS Fundamentals:', tests: jsFundamentals },
@@ -1258,4 +1328,5 @@ export const TEST_CATEGORIES: TestCategory[] = [
   { key: 'asyncAwait', label: 'Async await:', tests: asyncAwait },
   { key: 'jsAlgorithms', label: 'JS Algorithms:', tests: jsAlgorithms },
   { key: 'nextJs', label: 'Next.js:', tests: nextJs },
+  { key: 'aiPromptEngineering', label: 'AI — Prompt eng.:', tests: aiPromptEngineering },
 ];

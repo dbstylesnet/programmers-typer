@@ -18,6 +18,8 @@ const CATEGORY_BADGE_SRC: Record<TestCategoryKey, string> = {
   nextJs: 'https://img.shields.io/badge/Next.js-App-111827?style=flat&labelColor=111827&logo=nextdotjs&logoColor=ffffff',
   gitHub:
     'https://img.shields.io/badge/Git-%20GitHub-181717?style=flat&labelColor=181717&logo=github&logoColor=ffffff',
+  aiPromptEngineering:
+    'https://img.shields.io/badge/AI-Prompt%20eng.-111827?style=flat&labelColor=111827&logo=openai&logoColor=ffffff',
 };
 
 export type LastRunStats = { timeSeconds: number; accuracy: number };
