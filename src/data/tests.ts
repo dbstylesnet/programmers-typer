@@ -1,3 +1,5 @@
+import { aiClaudeCommands } from './claudeCommandsTests';
+
 export type TestCategoryKey =
   | 'jsAlgorithms'
   | 'reactHooks'
@@ -7,7 +9,8 @@ export type TestCategoryKey =
   | 'asyncAwait'
   | 'nextJs'
   | 'gitHub'
-  | 'aiPromptEngineering';
+  | 'aiPromptEngineering'
+  | 'aiClaudeCommands';
 
 /** Two-part copy for the EXPLANATION block: plain language for beginners */
 export type TestExplanationParts = {
@@ -1329,4 +1332,5 @@ export const TEST_CATEGORIES: TestCategory[] = [
   { key: 'jsAlgorithms', label: 'JS Algorithms:', tests: jsAlgorithms },
   { key: 'nextJs', label: 'Next.js:', tests: nextJs },
   { key: 'aiPromptEngineering', label: 'AI — Prompt eng.:', tests: aiPromptEngineering },
+  { key: 'aiClaudeCommands', label: 'AI — Claude commands:', tests: aiClaudeCommands },
 ];
