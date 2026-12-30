@@ -1,4 +1,5 @@
 import { aiClaudeCommands } from './claudeCommandsTests';
+import { aiClaudePlugins } from './claudePluginsTests';
 
 export type TestCategoryKey =
   | 'jsAlgorithms'
@@ -10,7 +11,8 @@ export type TestCategoryKey =
   | 'nextJs'
   | 'gitHub'
   | 'aiPromptEngineering'
-  | 'aiClaudeCommands';
+  | 'aiClaudeCommands'
+  | 'aiClaudePlugins';
 
 /** Two-part copy for the EXPLANATION block: plain language for beginners */
 export type TestExplanationParts = {
@@ -1333,4 +1335,5 @@ export const TEST_CATEGORIES: TestCategory[] = [
   { key: 'nextJs', label: 'Next.js:', tests: nextJs },
   { key: 'aiPromptEngineering', label: 'AI — Prompt eng.:', tests: aiPromptEngineering },
   { key: 'aiClaudeCommands', label: 'AI — Claude commands:', tests: aiClaudeCommands },
+  { key: 'aiClaudePlugins', label: 'AI — Claude plugins:', tests: aiClaudePlugins },
 ];

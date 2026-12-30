@@ -22,6 +22,8 @@ const CATEGORY_BADGE_SRC: Record<TestCategoryKey, string> = {
     'https://img.shields.io/badge/AI-Prompt%20eng.-111827?style=flat&labelColor=111827&logo=openai&logoColor=ffffff',
   aiClaudeCommands:
     'https://img.shields.io/badge/AI-Claude%20cmds-111827?style=flat&labelColor=111827&logo=anthropic&logoColor=ffffff',
+  aiClaudePlugins:
+    'https://img.shields.io/badge/AI-Claude%20plugins-111827?style=flat&labelColor=111827&logo=anthropic&logoColor=ffffff',
 };
 
 export type LastRunStats = { timeSeconds: number; accuracy: number };
