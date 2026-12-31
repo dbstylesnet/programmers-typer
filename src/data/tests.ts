@@ -1,5 +1,6 @@
 import { aiClaudeCommands } from './claudeCommandsTests';
 import { aiClaudePlugins } from './claudePluginsTests';
+import { aiClaudeCommunityPlugins } from './claudeCommunityPluginsTests';
 
 export type TestCategoryKey =
   | 'jsAlgorithms'
@@ -12,7 +13,8 @@ export type TestCategoryKey =
   | 'gitHub'
   | 'aiPromptEngineering'
   | 'aiClaudeCommands'
-  | 'aiClaudePlugins';
+  | 'aiClaudePlugins'
+  | 'aiClaudeCommunityPlugins';
 
 /** Two-part copy for the EXPLANATION block: plain language for beginners */
 export type TestExplanationParts = {
@@ -1336,4 +1338,9 @@ export const TEST_CATEGORIES: TestCategory[] = [
   { key: 'aiPromptEngineering', label: 'AI — Prompt eng.:', tests: aiPromptEngineering },
   { key: 'aiClaudeCommands', label: 'AI — Claude commands:', tests: aiClaudeCommands },
   { key: 'aiClaudePlugins', label: 'AI — Claude plugins:', tests: aiClaudePlugins },
+  {
+    key: 'aiClaudeCommunityPlugins',
+    label: 'AI — Community plugins:',
+    tests: aiClaudeCommunityPlugins,
+  },
 ];
