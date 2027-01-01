@@ -1,6 +1,9 @@
 import { aiClaudeCommands } from './claudeCommandsTests';
 import { aiClaudePlugins } from './claudePluginsTests';
 import { aiClaudeCommunityPlugins } from './claudeCommunityPluginsTests';
+import { aiCursorCommands } from './cursorCommandsTests';
+import { aiCursorPlugins } from './cursorPluginsTests';
+import { aiCursorCommunityPlugins } from './cursorCommunityPluginsTests';
 
 export type TestCategoryKey =
   | 'jsAlgorithms'
@@ -14,7 +17,10 @@ export type TestCategoryKey =
   | 'aiPromptEngineering'
   | 'aiClaudeCommands'
   | 'aiClaudePlugins'
-  | 'aiClaudeCommunityPlugins';
+  | 'aiClaudeCommunityPlugins'
+  | 'aiCursorCommands'
+  | 'aiCursorPlugins'
+  | 'aiCursorCommunityPlugins';
 
 /** Two-part copy for the EXPLANATION block: plain language for beginners */
 export type TestExplanationParts = {
@@ -1342,5 +1348,12 @@ export const TEST_CATEGORIES: TestCategory[] = [
     key: 'aiClaudeCommunityPlugins',
     label: 'AI — Community plugins:',
     tests: aiClaudeCommunityPlugins,
+  },
+  { key: 'aiCursorCommands', label: 'AI — Cursor commands:', tests: aiCursorCommands },
+  { key: 'aiCursorPlugins', label: 'AI — Cursor plugins:', tests: aiCursorPlugins },
+  {
+    key: 'aiCursorCommunityPlugins',
+    label: 'AI — Cursor community:',
+    tests: aiCursorCommunityPlugins,
   },
 ];

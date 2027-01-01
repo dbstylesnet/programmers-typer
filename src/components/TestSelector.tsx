@@ -26,6 +26,12 @@ const CATEGORY_BADGE_SRC: Record<TestCategoryKey, string> = {
     'https://img.shields.io/badge/AI-Claude%20plugins-111827?style=flat&labelColor=111827&logo=anthropic&logoColor=ffffff',
   aiClaudeCommunityPlugins:
     'https://img.shields.io/badge/AI-Community%20plugins-111827?style=flat&labelColor=111827&logo=opensourceinitiative&logoColor=ffffff',
+  aiCursorCommands:
+    'https://img.shields.io/badge/Cursor-commands-111827?style=flat&labelColor=111827&logo=cursor&logoColor=ffffff',
+  aiCursorPlugins:
+    'https://img.shields.io/badge/Cursor-plugins-111827?style=flat&labelColor=111827&logo=cursor&logoColor=ffffff',
+  aiCursorCommunityPlugins:
+    'https://img.shields.io/badge/Cursor-community-111827?style=flat&labelColor=111827&logo=cursor&logoColor=ffffff',
 };
 
 export type LastRunStats = { timeSeconds: number; accuracy: number };
